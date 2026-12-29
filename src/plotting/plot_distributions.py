@@ -11,9 +11,17 @@ def _mark_test_values(test_type: str, observed: float, critical_value: float, p_
     if test_type == "right" or test_type == "left":
         ax.axvline(critical_value, color="blue", linestyle="--", label=f"critical value = {critical_value:.3g}")
         if dist_type == "pdf":
-            ax.fill_between(x,y,where=(x >= observed),color="#c0392b",alpha=0.25,label=f"p-value = {p_value:.3g}")
+            ax.set_ylabel("density")
+            if test_type == "left":
+                ax.fill_between(x,y,where=(x <= observed),color="#c0392b",alpha=0.25,label=f"p-value = {p_value:.3g}")
+            else:
+                ax.fill_between(x,y,where=(x >= observed),color="#c0392b",alpha=0.25,label=f"p-value = {p_value:.3g}")
         else:
-            ax.hline(p_value)
+            ax.set_ylabel("probability")
+            if test_type == "left":
+                ax.axhline(p_value, color="green", lw=2, label=f"p-value = {p_value:.3g}")
+            else:
+                ax.axhline(1 - p_value, color="green", lw=2, label=f"1 - p-value = {1 - p_value:.3g}")
     elif test_type == "two":
         ax.axvline(critical_value, color="blue", linestyle="--", label=f"critical value = ±{critical_value:.3g}")
         ax.axvline(observed*(-1), color="#c0392b", lw=2)
@@ -21,7 +29,9 @@ def _mark_test_values(test_type: str, observed: float, critical_value: float, p_
         if dist_type == "pdf":
             ax.fill_between(x,y,where=(x >= abs(observed)),color="#c0392b",alpha=0.25, label=f"p-value = {p_value:.3g}")
             ax.fill_between(x,y,where=(x <= abs(observed)*(-1)),color="#c0392b",alpha=0.25)
-    ax.set_ylabel("density")
+            ax.set_ylabel("density")
+        else:
+            ax.set_ylabel("probability")
     ax.set_ylim(bottom=0)
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False, fontsize=9)
