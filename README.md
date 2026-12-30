@@ -4,7 +4,7 @@
 
 **Status:** Early WIP — currently working on implementing core standalone functions.
 
-This repository contains some ideas I had for creating a little EDA library, with a few helpful functions for making the EDA of new datasets easier and faster (originally, this repository was only created because I didn't like matplotlib and wanted to make fast, reusable plotting functions).
+This repository contains some ideas I had for creating a little EDA / Statistics library, with a few helpful functions for making the EDA of new datasets easier and faster (originally, this repository was only created because I didn't like matplotlib and wanted to make fast, reusable plotting functions).
 
 This is a hands-on learning project for coding and statistics, so the code is written by me without AI generation (outside of occasional sanity checks or getting unstuck).
 
