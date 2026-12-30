@@ -28,7 +28,9 @@ Everything is still pretty much its first version, so the code isn't pretty yet 
 * **Missing Value Handling:** Overviews, plots, and options to handle missing values
 * **Outlier Handling:** Methods to identify take a closer look at and handle outliers
 * **Dataset Overview:** A single method that gives a full-on overview of everything you need to get a first idea of what you're dealing with
-* **Regressions:** Run SLR and MLR models alongside useful helpers for diagnostics and evaluation (for example multicollinearity checks, summary output tables, multiple model comparisons).
+* **Regressions:** Run SLR, MLR, GLR models alongside useful helpers for diagnostics and evaluation (for example multicollinearity checks, summary output tables, multiple model comparisons).
+* **Exclusion Logging:** log observations that were dropped by filtering.
+* **PIT**: probability integral transform and analysis of goodness of fit.
 * **Sample Size Simulation:**
   * **Bootstrapping:** Resamples your existing observations with replacement
   * **Parametric simulation:** Fits a distribution and generates observations from it
